@@ -1,0 +1,9 @@
+,baggage_issue,booking_new,cancellation_refund,complaint_delay,flight_change,flight_status,general_inquiry,loyalty_program
+baggage_issue,20,0,0,0,0,0,0,2
+booking_new,0,16,1,1,0,0,0,1
+cancellation_refund,1,0,18,0,0,0,1,0
+complaint_delay,0,0,0,19,3,0,0,1
+flight_change,1,0,0,0,26,0,0,0
+flight_status,1,0,0,0,0,18,0,0
+general_inquiry,0,0,0,1,0,0,18,0
+loyalty_program,0,0,0,0,0,0,0,23

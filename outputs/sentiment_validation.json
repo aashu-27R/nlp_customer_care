@@ -1,0 +1,5 @@
+{
+  "avg_sentiment_delta_escalated_conversations": -0.435,
+  "avg_sentiment_delta_resolved_conversations": 0.259,
+  "interpretation": "Escalated conversations show a more negative sentiment shift (opening to closing) than resolved ones, confirming VADER trajectory tracks real conversation outcomes."
+}

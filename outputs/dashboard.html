@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customer Care NLP — Intent, Sentiment &amp; Escalation Risk</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#0f1117; --card:#171a23; --border:#262a36; --text:#e8e9ee; --muted:#9397a8; --accent:#5b8def; --accent2:#f2a154; --good:#3ecf8e; --bad:#ef6a6a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); padding:32px 24px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; font-weight:650; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
+  .stat-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .stat-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px; }
+  .stat-value { font-size:24px; font-weight:700; }
+  .stat-note { font-size:12px; color:var(--muted); margin-top:4px; }
+  .charts { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .chart-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+  .chart-title { font-size:14px; font-weight:600; margin-bottom:4px; }
+  .chart-desc { font-size:12px; color:var(--muted); margin-bottom:14px; }
+  .rowfull { grid-column:1/-1; }
+</style>
+</head>
+<body>
+
+<h1>Customer Care NLP — Intent, Sentiment &amp; Escalation Risk</h1>
+<div class="sub">686 synthetic airline reservations chat transcripts · 8 intents · turn-level sentiment</div>
+
+<div class="grid">
+  <div class="stat-card">
+    <div class="stat-label">Intent Classification</div>
+    <div class="stat-value good">91.9% acc.</div>
+    <div class="stat-note">92.0% macro-F1, 8 classes, incl. 7% labeling noise</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Sentiment Validation</div>
+    <div class="stat-value">&minus;0.44 vs +0.26</div>
+    <div class="stat-note">avg. sentiment delta: escalated vs. resolved</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Escalation Prediction</div>
+    <div class="stat-value good">0.76 ROC-AUC</div>
+    <div class="stat-note">using only turns 1&ndash;2 (early warning)</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Escalation Recall</div>
+    <div class="stat-value">66.7%</div>
+    <div class="stat-note">of true escalations flagged early, 40% precision</div>
+  </div>
+</div>
+
+<div class="charts">
+  <div class="chart-card">
+    <div class="chart-title">Intent Distribution</div>
+    <div class="chart-desc">686 conversations across 8 reservation intents</div>
+    <canvas id="intentChart" height="220"></canvas>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Sentiment Trajectory by Outcome</div>
+    <div class="chart-desc">Opening vs. closing sentiment, escalated vs. resolved conversations</div>
+    <canvas id="sentimentChart" height="220"></canvas>
+  </div>
+  <div class="chart-card rowfull">
+    <div class="chart-title">Escalation Prediction — Confusion Matrix (test set, n=172)</div>
+    <div class="chart-desc">Predicting escalation using only the first two conversation turns</div>
+    <canvas id="confusionChart" height="120"></canvas>
+  </div>
+</div>
+
+<script>
+Chart.defaults.color = "#9397a8";
+Chart.defaults.borderColor = "#262a36";
+Chart.defaults.font.family = "-apple-system, Segoe UI, Roboto, Arial, sans-serif";
+const accent="#5b8def", accent2="#f2a154", bad="#ef6a6a", good="#3ecf8e";
+
+const intents = {"flight_change": 105, "loyalty_program": 98, "baggage_issue": 96, "complaint_delay": 88, "cancellation_refund": 78, "flight_status": 77, "general_inquiry": 74, "booking_new": 70};
+
+new Chart(document.getElementById('intentChart'), {
+  type: 'bar',
+  data: {
+    labels: Object.keys(intents).map(k=>k.replace('_',' ')),
+    datasets: [{ label: 'Conversations', data: Object.values(intents), backgroundColor: accent }]
+  },
+  options: { indexAxis: 'y', plugins: { legend: { display:false } } }
+});
+
+new Chart(document.getElementById('sentimentChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Escalated', 'Resolved'],
+    datasets: [{ label: 'Avg. sentiment delta (closing - opening)', data: [-0.435, 0.259], backgroundColor: [bad, good] }]
+  },
+  options: { plugins: { legend: { display:false } }, scales: { y: { title: { display:true, text:'VADER sentiment delta' } } } }
+});
+
+new Chart(document.getElementById('confusionChart'), {
+  type: 'bar',
+  data: {
+    labels: ['True Negative\\n(correctly not flagged)', 'False Positive\\n(over-flagged)', 'False Negative\\n(missed)', 'True Positive\\n(caught early)'],
+    datasets: [{ data: [94, 39, 13, 26], backgroundColor: [good, accent2, bad, good] }]
+  },
+  options: { indexAxis: 'y', plugins: { legend: { display:false } } }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "test_set_size": 172,
+  "overall_accuracy": 0.9186,
+  "macro_f1": 0.9199,
+  "per_class_f1": {
+    "baggage_issue": 0.889,
+    "booking_new": 0.914,
+    "cancellation_refund": 0.923,
+    "complaint_delay": 0.864,
+    "flight_change": 0.929,
+    "flight_status": 0.973,
+    "general_inquiry": 0.947,
+    "loyalty_program": 0.92
+  }
+}
