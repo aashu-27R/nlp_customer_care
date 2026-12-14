@@ -1,19 +1,19 @@
 # Customer Care NLP — Intent Classification, Sentiment Analysis & Escalation Prediction
 
-A synthetic but methodologically real NLP project on airline-reservations-style chat
-transcripts, covering the three techniques named directly in this role's JD: intent
-classification, sentiment analysis, and conversational data modeling.
+A synthetic but methodologically real NLP project on airline reservations style chat
+transcripts, covering intent classification, sentiment analysis, and
+conversational data modeling.
 
 **Stack:** Python, scikit-learn (TF-IDF, Linear SVM, Logistic Regression), NLTK/VADER
 
 ## Why this project
 
-Built specifically because the target role (Delta Reservations, Data Science intern)
-names "call transcripts, chat logs" and "sentiment analysis, intent classification,
-and conversational data modeling" as the actual work. Rather than a generic NLP demo,
-this uses the same data shape and business framing: multi-turn customer-service
-conversations, an operational escalation outcome, and an early-warning framing that
-would matter to a real reservations/customer-care team.
+Customer care transcripts have a shape that generic text classification demos
+miss. The conversation unfolds over turns, the customer's sentiment moves as
+the agent responds, and the useful prediction is an early warning, while there
+is still time to change course. This project keeps that shape: multi turn
+conversations, an operational escalation outcome, and features that only use
+what is known early.
 
 ## Data
 
